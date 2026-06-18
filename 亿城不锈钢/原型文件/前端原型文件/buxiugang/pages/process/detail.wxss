@@ -1,0 +1,102 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #323233;
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 28rpx;
+  background: var(--primary-color);
+  border-radius: 3rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  background: linear-gradient(135deg, #1989fa 0%, #39b9fa 100%);
+  color: #fff;
+}
+
+.status-header {
+  margin-bottom: 30rpx;
+}
+
+.status-text {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  margin-bottom: 10rpx;
+}
+
+.order-no {
+  display: block;
+  font-size: 26rpx;
+  opacity: 0.9;
+}
+
+/* 报价信息 */
+.quote-info {
+  padding: 20rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+}
+
+.quote-price {
+  margin-bottom: 16rpx;
+}
+
+.quote-price .label {
+  font-size: 28rpx;
+  color: #969799;
+}
+
+.quote-price .value {
+  font-size: 40rpx;
+  color: #ee0a24;
+  font-weight: bold;
+}
+
+.quote-remark .label {
+  font-size: 28rpx;
+  color: #969799;
+}
+
+.quote-remark .value {
+  font-size: 28rpx;
+  color: #323233;
+}
+
+/* 备注内容 */
+.remark-content {
+  padding: 20rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: #646566;
+  line-height: 1.6;
+}
+
+/* 底部操作 */
+.bottom-actions {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 40rpx;
+  background: #fff;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+}

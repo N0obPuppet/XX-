@@ -1,0 +1,31 @@
+.container {
+  padding: 0;
+  background: #f7f8fa;
+  min-height: 100vh;
+}
+
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.product-list {
+  padding: 20rpx;
+}
+
+.product-card {
+  margin-bottom: 20rpx;
+}
+
+.product-van-card {
+  background: #fff;
+  border-radius: 16rpx;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #969799;
+  font-size: 24rpx;
+}

@@ -1,0 +1,119 @@
+.container {
+  padding: 20rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #323233;
+  margin-bottom: 20rpx;
+  padding-left: 20rpx;
+  position: relative;
+}
+
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6rpx;
+  height: 28rpx;
+  background: var(--primary-color);
+  border-radius: 3rpx;
+}
+
+/* 服务网格 */
+.service-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.service-item {
+  width: calc(25% - 15rpx);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20rpx 0;
+}
+
+.service-icon {
+  width: 80rpx;
+  height: 80rpx;
+  margin-bottom: 12rpx;
+}
+
+.service-name {
+  font-size: 24rpx;
+  color: #323233;
+}
+
+/* 设备列表 */
+.equipment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.equipment-item {
+  display: flex;
+  gap: 20rpx;
+  padding: 20rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+}
+
+.equipment-image {
+  width: 160rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.equipment-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.equipment-name {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #323233;
+  margin-bottom: 8rpx;
+}
+
+.equipment-desc {
+  font-size: 24rpx;
+  color: #969799;
+}
+
+/* 交期说明 */
+.delivery-info {
+  display: flex;
+  gap: 20rpx;
+}
+
+.delivery-item {
+  flex: 1;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  text-align: center;
+}
+
+.delivery-type {
+  display: block;
+  font-size: 28rpx;
+  color: #323233;
+  margin-bottom: 12rpx;
+}
+
+.delivery-time {
+  display: block;
+  font-size: 32rpx;
+  color: var(--primary-color);
+  font-weight: bold;
+}

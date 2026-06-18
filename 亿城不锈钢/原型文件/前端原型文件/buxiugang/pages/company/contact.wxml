@@ -1,0 +1,78 @@
+<view class="container">
+  <!-- 在线留言 -->
+  <view class="card">
+    <view class="section-title">在线留言</view>
+    <form bindsubmit="onSubmit">
+      <van-cell-group inset border="{{false}}">
+        <van-field
+          name="name"
+          label="姓名"
+          value="{{form.name}}"
+          placeholder="请输入您的姓名"
+          bind:change="onNameChange"
+        />
+        <van-field
+          name="phone"
+          label="电话"
+          type="number"
+          value="{{form.phone}}"
+          placeholder="请输入您的电话"
+          bind:change="onPhoneChange"
+        />
+        <van-field
+          name="content"
+          label="留言内容"
+          type="textarea"
+          value="{{form.content}}"
+          placeholder="请输入留言内容"
+          autosize="{{ { maxHeight: 200, minHeight: 100 } }}"
+          bind:change="onContentChange"
+        />
+      </van-cell-group>
+      <view style="padding: 20rpx;">
+        <van-button round block type="primary" form-type="submit">
+          提交留言
+        </van-button>
+      </view>
+    </form>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="card">
+    <view class="section-title">联系方式</view>
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="公司名称" value="亿城不锈钢特种材料有限公司" />
+      <van-cell title="公司地址" label="江苏省无锡市XX区XX路XX号" is-link bindtap="openLocation">
+        <van-icon slot="right-icon" name="location-o" color="#1989fa" />
+      </van-cell>
+      <van-cell title="联系电话" value="0510-XXXXXXXX" is-link bindtap="makePhoneCall">
+        <van-icon slot="right-icon" name="phone-o" color="#07c160" />
+      </van-cell>
+      <van-cell title="手机号码" value="138XXXXXXXX" is-link bindtap="makePhoneCall">
+        <van-icon slot="right-icon" name="phone-o" color="#07c160" />
+      </van-cell>
+      <van-cell title="公司邮箱" value="contact@example.com" />
+      <van-cell title="工作时间" value="周一至周六 8:00-18:00" />
+    </van-cell-group>
+  </view>
+
+  <!-- 地图 -->
+  <view class="card">
+    <view class="section-title">公司位置</view>
+    <map
+      class="company-map"
+      longitude="120.3"
+      latitude="31.5"
+      scale="14"
+      markers="{{markers}}"
+      bindmarkertap="onMarkerTap"
+      show-location
+    />
+    <van-button block type="primary" bindtap="openLocation" style="margin-top: 20rpx;">
+      导航到公司
+    </van-button>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 40rpx;"></view>
+</view>

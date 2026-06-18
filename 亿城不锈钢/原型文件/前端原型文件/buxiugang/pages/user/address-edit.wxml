@@ -1,0 +1,55 @@
+<view class="container">
+  <view class="form-card">
+    <van-cell-group inset border="{{false}}">
+      <van-field
+        label="收货人"
+        placeholder="请输入收货人姓名"
+        value="{{name}}"
+        bind:change="onNameInput"
+        required
+      />
+      <van-field
+        label="手机号"
+        placeholder="请输入手机号"
+        value="{{phone}}"
+        bind:change="onPhoneInput"
+        type="number"
+        maxlength="11"
+        required
+      />
+      <van-cell title="所在地区" is-link required>
+        <picker mode="region" bindchange="onRegionChange" value="{{region}}">
+          <view class="picker-value {{region.length > 0 ? 'has-value' : ''}}">
+            {{region.length > 0 ? region[0] + ' ' + region[1] + ' ' + region[2] : '请选择省/市/区'}}
+          </view>
+        </picker>
+      </van-cell>
+      <van-field
+        label="详细地址"
+        placeholder="请输入街道、楼牌号等"
+        value="{{detail}}"
+        bind:change="onDetailInput"
+        type="textarea"
+        autosize
+        required
+      />
+    </van-cell-group>
+  </view>
+
+  <view class="default-card">
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="设为默认地址">
+        <van-switch
+          slot="right-icon"
+          checked="{{isDefault}}"
+          bind:change="onDefaultChange"
+          size="24px"
+        />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <view class="footer">
+    <button class="save-btn" bindtap="saveAddress">保存</button>
+  </view>
+</view>

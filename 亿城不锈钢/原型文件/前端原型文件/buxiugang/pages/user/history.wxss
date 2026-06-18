@@ -1,0 +1,220 @@
+.container {
+  padding: 20rpx;
+  background: #f7f8fa;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 10rpx;
+  margin-bottom: 10rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #323233;
+}
+
+.header-count {
+  font-size: 26rpx;
+  color: #969799;
+}
+
+/* 产品列表 */
+.product-list {
+  padding-bottom: 120rpx;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.card-content {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+}
+
+/* 产品图片 */
+.product-image-wrap {
+  position: relative;
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-right: 24rpx;
+}
+
+.product-image {
+  width: 100%;
+  height: 100%;
+}
+
+.stock-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 6rpx 16rpx;
+  font-size: 22rpx;
+  font-weight: bold;
+  color: #fff;
+  border-bottom-right-radius: 16rpx;
+}
+
+.stock-badge.in-stock {
+  background: linear-gradient(135deg, #07c160 0%, #05a050 100%);
+}
+
+.stock-badge.pre-order {
+  background: linear-gradient(135deg, #ff976a 0%, #ee0a24 100%);
+}
+
+/* 产品信息 */
+.product-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #323233;
+  margin-bottom: 12rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-specs {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.spec-item {
+  font-size: 24rpx;
+  color: #646566;
+}
+
+.spec-divider {
+  font-size: 24rpx;
+  color: #dcdee0;
+}
+
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.product-price {
+  display: flex;
+  align-items: baseline;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+  color: #ee0a24;
+  font-weight: bold;
+}
+
+.price-value {
+  font-size: 36rpx;
+  color: #ee0a24;
+  font-weight: bold;
+}
+
+.price-unit {
+  font-size: 22rpx;
+  color: #969799;
+  margin-left: 4rpx;
+}
+
+.price-text {
+  font-size: 30rpx;
+  color: #1989fa;
+  font-weight: bold;
+}
+
+.view-time {
+  font-size: 22rpx;
+  color: #969799;
+}
+
+/* 箭头 */
+.arrow-icon {
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* 清空按钮 */
+.clear-btn-wrap {
+  position: fixed;
+  bottom: 40rpx;
+  left: 40rpx;
+  right: 40rpx;
+  z-index: 100;
+}
+
+.clear-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  background: linear-gradient(135deg, #ff976a 0%, #ee0a24 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: bold;
+  padding: 28rpx 0;
+  border-radius: 50rpx;
+  box-shadow: 0 8rpx 24rpx rgba(238, 10, 36, 0.3);
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 200rpx;
+}
+
+.empty-icon {
+  margin-bottom: 40rpx;
+}
+
+.empty-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #323233;
+  margin-bottom: 16rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #969799;
+  margin-bottom: 60rpx;
+}
+
+.empty-btn {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: linear-gradient(135deg, #1989fa 0%, #096dd9 100%);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: bold;
+  padding: 28rpx 60rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 8rpx 24rpx rgba(25, 137, 250, 0.3);
+}

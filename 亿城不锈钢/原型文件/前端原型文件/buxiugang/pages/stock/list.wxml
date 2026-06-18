@@ -1,0 +1,51 @@
+<view class="container">
+  <!-- 筛选栏 -->
+  <view class="filter-bar">
+    <van-dropdown-menu>
+      <van-dropdown-item value="{{ filter.material }}" options="{{ materialOptions }}" bind:change="onMaterialChange" />
+      <van-dropdown-item value="{{ filter.warehouse }}" options="{{ warehouseOptions }}" bind:change="onWarehouseChange" />
+      <van-dropdown-item value="{{ filter.sort }}" options="{{ sortOptions }}" bind:change="onSortChange" />
+    </van-dropdown-menu>
+  </view>
+
+  <!-- 库存列表 -->
+  <view class="stock-list">
+    <view class="stock-card" wx:for="{{stockList}}" wx:key="id">
+      <view class="stock-header">
+        <view class="stock-material">{{item.material}}</view>
+        <van-tag type="{{item.saleType === '可零切' ? 'success' : 'warning'}}">{{item.saleType}}</van-tag>
+      </view>
+      <view class="stock-spec">{{item.specification}}</view>
+      <view class="stock-info">
+        <view class="info-item">
+          <text class="label">库存：</text>
+          <text class="value">{{item.quantity}} 吨</text>
+        </view>
+        <view class="info-item">
+          <text class="label">单价：</text>
+          <text class="value price">¥{{item.price}}</text>
+        </view>
+        <view class="info-item">
+          <text class="label">仓库：</text>
+          <text class="value">{{item.warehouse}}</text>
+        </view>
+      </view>
+      <view class="stock-actions">
+        <van-button size="small" type="danger" bindtap="addToInquiry" data-item="{{item}}" custom-class="btn-inquiry">
+          立即询价
+        </van-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading}}">
+    <van-loading size="24px">加载中...</van-loading>
+  </view>
+  <view class="load-more" wx:if="{{!hasMore && stockList.length > 0}}">
+    没有更多了
+  </view>
+
+  <!-- 空状态 -->
+  <van-empty wx:if="{{!loading && stockList.length === 0}}" description="暂无库存数据" />
+</view>

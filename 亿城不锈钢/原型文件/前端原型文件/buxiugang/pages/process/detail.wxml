@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 订单状态 -->
+  <view class="card status-card">
+    <view class="status-header">
+      <text class="status-text">{{order.status}}</text>
+      <text class="order-no">订单号：{{order.id}}</text>
+    </view>
+    <van-steps
+      steps="{{ steps }}"
+      active="{{ activeStep }}"
+      direction="horizontal"
+    />
+  </view>
+
+  <!-- 加工信息 -->
+  <view class="card">
+    <view class="section-title">加工信息</view>
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="加工类型">
+        <view slot="right-icon">
+          <van-tag wx:for="{{order.processTypes}}" wx:key="*this" style="margin-left: 10rpx;">
+            {{item}}
+          </van-tag>
+        </view>
+      </van-cell>
+      <van-cell title="材质要求" value="{{order.material}}" />
+      <van-cell title="数量" value="{{order.quantity}} 件" />
+      <van-cell title="公差要求" value="{{order.tolerance || '-'}}" />
+      <van-cell title="表面要求" value="{{order.surface || '-'}}" />
+      <van-cell title="交货时间" value="{{order.deliveryDate}}" />
+      <van-cell title="用途说明" value="{{order.usage || '-'}}" />
+    </van-cell-group>
+  </view>
+
+  <!-- 报价信息 -->
+  <view class="card" wx:if="{{order.status !== '待受理' && order.price}}">
+    <view class="section-title">报价信息</view>
+    <view class="quote-info">
+      <view class="quote-price">
+        <text class="label">报价金额：</text>
+        <text class="value">¥{{order.price}}</text>
+      </view>
+      <view class="quote-remark" wx:if="{{order.quoteRemark}}">
+        <text class="label">报价备注：</text>
+        <text class="value">{{order.quoteRemark}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="card">
+    <view class="section-title">联系信息</view>
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="联系人" value="{{order.contactName}}" />
+      <van-cell title="联系电话" value="{{order.contactPhone}}" />
+      <van-cell title="公司名称" value="{{order.companyName || '-'}}" />
+    </van-cell-group>
+  </view>
+
+  <!-- 订单备注 -->
+  <view class="card" wx:if="{{order.remark}}">
+    <view class="section-title">订单备注</view>
+    <view class="remark-content">{{order.remark}}</view>
+  </view>
+
+  <!-- 底部操作 -->
+  <view class="bottom-actions" wx:if="{{order.status === '已报价'}}">
+    <van-button block type="primary" bindtap="contactService">
+      联系业务员确认订单
+    </van-button>
+  </view>
+</view>

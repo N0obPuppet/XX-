@@ -1,0 +1,100 @@
+<view class="container">
+  <!-- 产品信息 -->
+  <view class="card">
+    <view class="section-title">询价产品</view>
+    <van-cell-group inset>
+      <van-field
+        name="productName"
+        label="产品名称"
+        value="{{form.productName}}"
+        placeholder="请输入产品名称"
+        bind:change="onInputChange"
+        data-field="productName"
+      />
+      <van-field
+        name="material"
+        label="材质"
+        value="{{form.material}}"
+        placeholder="如：304、316L"
+        bind:change="onInputChange"
+        data-field="material"
+      />
+      <van-field
+        name="specification"
+        label="规格"
+        value="{{form.specification}}"
+        placeholder="如：2.0×1219×2438"
+        bind:change="onInputChange"
+        data-field="specification"
+      />
+      <van-field
+        name="quantity"
+        label="数量"
+        type="digit"
+        value="{{form.quantity}}"
+        placeholder="请输入数量"
+        bind:change="onInputChange"
+        data-field="quantity"
+      >
+        <text slot="right-icon">吨</text>
+      </van-field>
+      <van-field
+        name="deliveryAddress"
+        label="交货地"
+        value="{{form.deliveryAddress}}"
+        placeholder="请输入交货地址"
+        bind:change="onInputChange"
+        data-field="deliveryAddress"
+      />
+    </van-cell-group>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="card">
+    <view class="section-title">联系信息</view>
+    <van-cell-group inset>
+      <van-field
+        name="contactName"
+        label="联系人"
+        value="{{form.contactName}}"
+        placeholder="请输入联系人姓名"
+        bind:change="onInputChange"
+        data-field="contactName"
+      />
+      <van-field
+        name="contactPhone"
+        label="联系电话"
+        type="number"
+        value="{{form.contactPhone}}"
+        placeholder="请输入联系电话"
+        bind:change="onInputChange"
+        data-field="contactPhone"
+      />
+      <van-field
+        name="companyName"
+        label="公司名称"
+        value="{{form.companyName}}"
+        placeholder="请输入公司名称（选填）"
+        bind:change="onInputChange"
+        data-field="companyName"
+      />
+      <van-field
+        name="remark"
+        label="备注需求"
+        type="textarea"
+        value="{{form.remark}}"
+        placeholder="请输入其他需求说明"
+        autosize="{{ { maxHeight: 200, minHeight: 100 } }}"
+        bind:change="onInputChange"
+        data-field="remark"
+      />
+    </van-cell-group>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view style="padding: 40rpx;">
+    <van-button round block type="primary" bind:click="onSubmit" size="large">
+      提交询价
+    </van-button>
+  </view>
+</view>

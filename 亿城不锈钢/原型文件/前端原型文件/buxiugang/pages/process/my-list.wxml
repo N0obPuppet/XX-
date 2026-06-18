@@ -1,0 +1,57 @@
+<view class="container">
+  <!-- 状态标签 -->
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" sticky>
+    <van-tab title="全部" name=""></van-tab>
+    <van-tab title="待受理" name="0"></van-tab>
+    <van-tab title="已报价" name="1"></van-tab>
+    <van-tab title="生产中" name="2"></van-tab>
+    <van-tab title="已完成" name="3"></van-tab>
+  </van-tabs>
+
+  <!-- 加工单列表 -->
+  <view class="process-list">
+    <view class="process-card" wx:for="{{processList}}" wx:key="id" bindtap="goToDetail" data-id="{{item.id}}">
+      <view class="process-header">
+        <text class="process-no">{{item.id}}</text>
+        <van-tag type="{{getStatusType(item.status)}}">{{item.status}}</van-tag>
+      </view>
+      <view class="process-content">
+        <view class="process-types">
+          <van-tag wx:for="{{item.processTypes}}" wx:key="*this" wx:for-item="type" style="margin-right: 10rpx;">
+            {{type}}
+          </van-tag>
+        </view>
+        <view class="info-row">
+          <text class="label">材质：</text>
+          <text class="value">{{item.material}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">数量：</text>
+          <text class="value">{{item.quantity}} 件</text>
+        </view>
+        <view class="info-row">
+          <text class="label">时间：</text>
+          <text class="value">{{item.createTime}}</text>
+        </view>
+      </view>
+      <view class="process-footer" wx:if="{{item.status === '已报价' && item.price}}">
+        <text class="quote-price">报价：¥{{item.price}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading}}">
+    <van-loading size="24px">加载中...</van-loading>
+  </view>
+  <view class="load-more" wx:if="{{!hasMore && processList.length > 0}}">
+    没有更多了
+  </view>
+
+  <!-- 空状态 -->
+  <van-empty wx:if="{{!loading && processList.length === 0}}" description="暂无加工订单">
+    <van-button round type="primary" bindtap="goToOrder" custom-style="margin-top: 30rpx;">
+      去下单
+    </van-button>
+  </van-empty>
+</view>

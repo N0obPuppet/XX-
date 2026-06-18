@@ -1,0 +1,75 @@
+.container {
+  padding: 0;
+  background: #f7f8fa;
+  min-height: 100vh;
+}
+
+.inquiry-list {
+  padding: 20rpx;
+}
+
+.inquiry-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.inquiry-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.inquiry-no {
+  font-size: 28rpx;
+  color: #969799;
+  font-family: monospace;
+}
+
+.inquiry-content {
+  margin-bottom: 16rpx;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 12rpx;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #969799;
+  width: 100rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #323233;
+  flex: 1;
+}
+
+.inquiry-footer {
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f5f5f5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.quote-price {
+  font-size: 32rpx;
+  color: #ee0a24;
+  font-weight: bold;
+}
+
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+  color: #969799;
+  font-size: 24rpx;
+}

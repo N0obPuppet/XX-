@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 服务介绍 -->
+  <view class="card">
+    <view class="section-title">加工服务</view>
+    <view class="service-grid">
+      <view class="service-item" wx:for="{{services}}" wx:key="name">
+        <image class="service-icon" src="{{item.icon}}" mode="aspectFit" />
+        <text class="service-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设备展示 -->
+  <view class="card">
+    <view class="section-title">设备展示</view>
+    <view class="equipment-list">
+      <view class="equipment-item" wx:for="{{equipments}}" wx:key="name">
+        <image class="equipment-image" src="{{item.image}}" mode="aspectFill" />
+        <view class="equipment-info">
+          <text class="equipment-name">{{item.name}}</text>
+          <text class="equipment-desc">{{item.description}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加工精度 -->
+  <view class="card">
+    <view class="section-title">加工精度</view>
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="切割精度" value="±0.1mm" />
+      <van-cell title="折弯精度" value="±0.5°" />
+      <van-cell title="焊接精度" value="符合国标" />
+      <van-cell title="表面处理" value="Ra0.8-Ra3.2" />
+    </van-cell-group>
+  </view>
+
+  <!-- 交期说明 -->
+  <view class="card">
+    <view class="section-title">交期说明</view>
+    <view class="delivery-info">
+      <view class="delivery-item">
+        <text class="delivery-type">标准交期</text>
+        <text class="delivery-time">3-5个工作日</text>
+      </view>
+      <view class="delivery-item">
+        <text class="delivery-type">加急交期</text>
+        <text class="delivery-time">1-2个工作日</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view style="padding: 40rpx;">
+    <van-button round block type="primary" size="large" bindtap="goToOrder">
+      立即下单
+    </van-button>
+  </view>
+</view>

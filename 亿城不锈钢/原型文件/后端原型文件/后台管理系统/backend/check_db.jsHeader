@@ -1,0 +1,16 @@
+const mysql = require('mysql2');
+const conn = mysql.createConnection({
+  host: 'localhost',
+  user: 'root',
+  password: '050328',
+  database: 'yicheng_stainless_steel'
+});
+
+conn.query('DESCRIBE product_info', (err, rows) => {
+  if (err) {
+    console.error(err);
+    process.exit(1);
+  }
+  console.table(rows);
+  conn.end();
+});

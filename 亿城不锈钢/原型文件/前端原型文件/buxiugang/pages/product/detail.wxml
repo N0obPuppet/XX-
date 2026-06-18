@@ -1,0 +1,115 @@
+<view class="container" wx:if="{{product.id}}">
+  <!-- 图片轮播 -->
+  <view class="image-section">
+    <swiper class="product-swipe" autoplay="3000" indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff" circular bindchange="onImageChange">
+      <swiper-item wx:for="{{product.images}}" wx:key="index">
+        <image class="product-image" src="{{item}}" mode="aspectFill" bindtap="previewImage" data-url="{{item}}" />
+      </swiper-item>
+    </swiper>
+    <view class="image-indicator" wx:if="{{product.images && product.images.length > 0}}">{{currentImageIndex + 1}} / {{product.images.length}}</view>
+  </view>
+
+  <!-- 产品信息 -->
+  <view class="card product-info">
+    <view class="product-name">{{product.name}}</view>
+    <view class="product-tags">
+      <van-tag type="{{product.stockStatus === '现货' ? 'success' : 'warning'}}">{{product.stockStatus}}</van-tag>
+      <van-tag type="primary" wx:if="{{product.priceType === '参考价'}}" style="margin-left: 10rpx;">参考价</van-tag>
+    </view>
+    <view class="product-price" wx:if="{{product.priceType === '参考价'}}">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{product.price}}</text>
+      <text class="price-unit">/吨</text>
+    </view>
+    <view class="product-price" wx:else>
+      <text class="price-text">面议</text>
+    </view>
+  </view>
+
+  <!-- 产品参数 -->
+  <view class="card product-params">
+    <view class="section-title">产品参数</view>
+    <van-cell-group border="{{false}}">
+      <van-cell title="材质" value="{{product.material}}" />
+      <van-cell title="规格" value="{{product.specification}}" />
+      <van-cell title="执行标准" value="{{product.standard}}" />
+      <van-cell title="表面处理" value="{{product.surface}}" />
+      <van-cell title="公差" value="{{product.tolerance || '国标'}}" />
+    </van-cell-group>
+  </view>
+
+  <!-- 应用场景 -->
+  <view class="card application-scenarios" wx:if="{{product.applicationScenarios}}">
+    <view class="section-title">应用场景</view>
+    <view class="scenario-list">
+      <view class="scenario-item" wx:for="{{product.applicationScenarios}}" wx:key="index">
+        <van-icon name="checked" color="#07c160" size="32rpx" />
+        <text class="scenario-text">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 技术参数 -->
+  <view class="card tech-params" wx:if="{{product.technicalParams}}">
+    <view class="section-title">技术参数</view>
+    <van-cell-group border="{{false}}">
+      <van-cell wx:for="{{product.technicalParams}}" wx:key="key" title="{{item.key}}" value="{{item.value}}" />
+    </van-cell-group>
+  </view>
+
+  <!-- 文档下载 -->
+  <view class="card document-section" wx:if="{{product.documents}}">
+    <view class="section-title">资料下载</view>
+    <view class="document-list">
+      <view class="document-item" wx:for="{{product.documents}}" wx:key="index" bindtap="downloadDocument" data-url="{{item.url}}" data-name="{{item.name}}">
+        <view class="document-icon">
+          <van-icon name="{{item.icon}}" size="48rpx" color="#1989fa" />
+        </view>
+        <view class="document-info">
+          <text class="document-name">{{item.name}}</text>
+          <text class="document-tip">点击下载</text>
+        </view>
+        <van-icon name="down" size="40rpx" color="#ccc" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 产品描述 -->
+  <view class="card product-desc">
+    <view class="section-title">产品描述</view>
+    <view class="desc-content">{{product.description}}</view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 180rpx;"></view>
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-action-bar">
+  <view class="action-left">
+    <view class="action-item" bindtap="contactService">
+      <van-icon name="chat-o" size="44rpx" color="#666" />
+      <text>客服</text>
+    </view>
+    <view class="action-item" bindtap="toggleCollect" wx:if="{{!isCollected}}">
+      <van-icon name="star-o" size="44rpx" color="#666" />
+      <text>收藏</text>
+    </view>
+    <view class="action-item" bindtap="toggleCollect" wx:if="{{isCollected}}">
+      <van-icon name="star" size="44rpx" color="#ff976a" />
+      <text>已收藏</text>
+    </view>
+    <view class="action-item" open-type="share">
+      <van-icon name="share-o" size="44rpx" color="#666" />
+      <text>分享</text>
+    </view>
+  </view>
+  <view class="action-right">
+    <view class="action-btn inquiry-btn" bindtap="addToInquiry">加入询价单</view>
+    <view class="action-btn quick-btn" bindtap="quickInquiry">立即询价</view>
+  </view>
+</view>
+<view class="safe-area-bottom"></view>
+
+<!-- 加载状态 -->
+<van-empty wx:if="{{!product.id}}" description="加载中..." />

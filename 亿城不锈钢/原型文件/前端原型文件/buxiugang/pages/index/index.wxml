@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- 轮播图 -->
+  <view class="banner-section">
+    <swiper class="banner-swipe" autoplay interval="3000" indicator-dots indicator-color="rgba(255, 255, 255, 0.5)" indicator-active-color="#fff">
+      <swiper-item wx:for="{{banners}}" wx:key="id">
+        <image class="banner-image" src="{{item.image}}" mode="aspectFill" data-link="{{item.link}}" bindtap="onBannerTap" />
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 快捷功能按钮 -->
+  <view class="card quick-actions">
+    <van-grid column-num="5" border="{{false}}">
+      <van-grid-item icon="goods-collect-o" text="产品中心" bindtap="goToPage" data-url="/pages/product/category" />
+      <van-grid-item icon="shop-o" text="现货库存" bindtap="goToPage" data-url="/pages/stock/list" />
+      <van-grid-item icon="setting-o" text="加工定制" bindtap="goToPage" data-url="/pages/process/intro" />
+      <van-grid-item icon="chat-o" text="在线询价" bindtap="goToPage" data-url="/pages/inquiry/quick" />
+      <van-grid-item icon="phone-o" text="联系我们" bindtap="goToPage" data-url="/pages/company/navigation" />
+    </van-grid>
+  </view>
+
+  <!-- 企业简介 -->
+  <view class="card company-intro">
+    <view class="section-header">
+      <text class="section-title">企业简介</text>
+      <text class="more-link" bindtap="goToPage" data-url="/pages/company/about">更多 ></text>
+    </view>
+    <view class="intro-content">
+      <image class="intro-image" src="/images/特种不锈钢材料供应 (5).png" mode="aspectFill" />
+      <text class="intro-text">亿城不锈钢特种材料有限公司，专业经营特种不锈钢、高温合金材料，提供板材、管材、型材批发及加工定制服务。</text>
+    </view>
+  </view>
+
+  <!-- 主营品类 -->
+  <view class="card main-categories">
+    <view class="section-header">
+      <text class="section-title">主营品类</text>
+    </view>
+    <view class="category-grid">
+      <view class="category-item" wx:for="{{categories}}" wx:key="id" bindtap="goToProductList" data-id="{{item.id}}">
+        <view class="category-icon-wrapper">
+          <image class="category-icon" src="{{item.icon}}" mode="aspectFit" />
+        </view>
+        <text class="category-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门产品 -->
+  <view class="card hot-products">
+    <view class="section-header">
+      <text class="section-title">热门产品</text>
+      <text class="more-link" bindtap="goToPage" data-url="/pages/product/list">更多 ></text>
+    </view>
+    <view class="product-list">
+      <view class="product-item" wx:for="{{hotProducts}}" wx:key="id" bindtap="goToProductDetail" data-id="{{item.id}}">
+        <image class="product-image" src="{{item.images[0]}}" mode="aspectFill" />
+        <view class="product-info">
+          <text class="product-name ellipsis">{{item.name}}</text>
+          <text class="product-spec">{{item.material}} {{item.specification}}</text>
+          <view class="product-bottom">
+            <van-tag type="{{item.stockStatus === '现货' ? 'success' : 'warning'}}">{{item.stockStatus}}</van-tag>
+            <text class="product-price">{{item.priceType === '面议' ? '面议' : '¥' + item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部快捷按钮 -->
+  <view class="bottom-actions">
+    <view class="action-btn phone" bindtap="makePhoneCall">
+      <van-icon name="phone-o" size="36rpx" color="#fff" />
+      <text>一键拨号</text>
+    </view>
+    <view class="action-btn nav" bindtap="openLocation">
+      <van-icon name="location-o" size="36rpx" color="#fff" />
+      <text>一键导航</text>
+    </view>
+    <view class="action-btn service" bindtap="contactCustomerService">
+      <van-icon name="service-o" size="36rpx" color="#fff" />
+      <text>在线客服</text>
+    </view>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 40rpx;"></view>
+</view>

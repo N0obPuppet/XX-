@@ -1,0 +1,91 @@
+<view class="container">
+  <!-- 地图区域 -->
+  <view class="map-section">
+    <map 
+      class="map" 
+      latitude="{{latitude}}" 
+      longitude="{{longitude}}" 
+      markers="{{markers}}"
+      show-location
+      bindmarkertap="onMarkerTap"
+    ></map>
+    <view class="map-overlay" bindtap="openLocation">
+      <van-icon name="location" size="40rpx" color="#1989fa" />
+      <text>点击导航</text>
+    </view>
+  </view>
+
+  <!-- 公司信息卡片 -->
+  <view class="info-card">
+    <view class="company-header">
+      <van-icon name="shop" size="48rpx" color="#1989fa" />
+      <text class="company-name">{{companyName}}</text>
+    </view>
+    
+    <view class="info-list">
+      <view class="info-item" bindtap="copyAddress">
+        <view class="info-icon">
+          <van-icon name="location-o" size="40rpx" color="#1989fa" />
+        </view>
+        <view class="info-content">
+          <text class="info-label">公司地址</text>
+          <text class="info-value">{{address}}</text>
+        </view>
+        <view class="copy-btn">复制</view>
+      </view>
+      
+      <view class="info-item" bindtap="makePhoneCall">
+        <view class="info-icon">
+          <van-icon name="phone-o" size="40rpx" color="#07c160" />
+        </view>
+        <view class="info-content">
+          <text class="info-label">联系电话</text>
+          <text class="info-value">{{phone}}</text>
+        </view>
+        <van-icon name="arrow" size="32rpx" color="#ccc" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 导航按钮 -->
+  <view class="nav-buttons">
+    <view class="nav-btn wechat" bindtap="openLocation">
+      <van-icon name="location" size="48rpx" color="#fff" />
+      <text>微信导航</text>
+    </view>
+    <view class="nav-btn phone" bindtap="makePhoneCall">
+      <van-icon name="phone" size="48rpx" color="#fff" />
+      <text>拨打电话</text>
+    </view>
+  </view>
+
+  <!-- 交通指引 -->
+  <view class="transport-card">
+    <view class="transport-title">
+      <van-icon name="guide-o" size="36rpx" color="#1989fa" />
+      <text>交通指引</text>
+    </view>
+    <view class="transport-list">
+      <view class="transport-item">
+        <text class="transport-label">地铁</text>
+        <text class="transport-value">地铁1号线XX站，步行约500米</text>
+      </view>
+      <view class="transport-item">
+        <text class="transport-label">公交</text>
+        <text class="transport-value">XX路、XX路、XX路至XX站下车</text>
+      </view>
+      <view class="transport-item">
+        <text class="transport-label">自驾</text>
+        <text class="transport-value">导航至"某某不锈钢特种材料有限公司"，园区内有停车场</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 在线留言按钮 -->
+  <view class="message-btn-wrap">
+    <view class="message-btn" bindtap="goToMessage">
+      <van-icon name="edit" size="36rpx" color="#fff" />
+      <text>在线留言</text>
+    </view>
+  </view>
+</view>

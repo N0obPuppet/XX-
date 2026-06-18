@@ -1,0 +1,79 @@
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <!-- 未登录状态 -->
+    <view class="user-info" wx:if="{{!isLoggedIn}}" bindtap="login">
+      <view class="avatar-placeholder">
+        <van-icon name="user-o" size="60rpx" color="#fff" />
+      </view>
+      <view class="user-detail">
+        <text class="nickname">未登录</text>
+        <text class="phone">点击登录账户</text>
+      </view>
+    </view>
+
+    <!-- 已登录状态 -->
+    <view class="user-info logged-in" wx:else>
+      <view class="avatar-container">
+        <image class="avatar" src="{{userInfo.avatarUrl || '/images/特种不锈钢材料供应 (6).png'}}" mode="aspectFill" />
+        <button class="avatar-button" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar"></button>
+      </view>
+      <view class="user-detail">
+        <view class="user-info-right">
+          <text class="nickname">{{userInfo.nickName || '微信用户'}}</text>
+          <text class="phone" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
+          <text class="phone" wx:else>普通用户</text>
+        </view>
+        <view class="logout-btn" catchtap="logout">退出登录</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu-card">
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="我的询价" is-link bindtap="goToPage" data-url="/pages/inquiry/my-list">
+        <van-icon slot="icon" name="chat-o" class="menu-icon" color="#1989fa" />
+      </van-cell>
+      <van-cell title="我的加工单" is-link bindtap="goToPage" data-url="/pages/process/my-list">
+        <van-icon slot="icon" name="setting-o" class="menu-icon" color="#07c160" />
+      </van-cell>
+      <van-cell title="我的收藏" is-link bindtap="goToPage" data-url="/pages/product/collection">
+        <van-icon slot="icon" name="star-o" class="menu-icon" color="#ff976a" />
+      </van-cell>
+      <van-cell title="浏览历史" is-link bindtap="goToPage" data-url="/pages/user/history">
+        <van-icon slot="icon" name="clock-o" class="menu-icon" color="#969799" />
+      </van-cell>
+      <van-cell title="管理地址" is-link bindtap="goToPage" data-url="/pages/user/address">
+        <van-icon slot="icon" name="location-o" class="menu-icon" color="#7232dd" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <!-- 其他功能 -->
+  <view class="card menu-card">
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="联系客服" is-link bindtap="contactService">
+        <van-icon slot="icon" name="service-o" class="menu-icon" color="#1989fa" />
+      </van-cell>
+      <van-cell title="关于我们" is-link bindtap="goToPage" data-url="/pages/company/about">
+        <van-icon slot="icon" name="info-o" class="menu-icon" color="#969799" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <!-- 快捷联系 -->
+  <view class="card menu-card">
+    <van-cell-group inset border="{{false}}">
+      <van-cell title="一键拨号" is-link bindtap="makePhoneCall">
+        <van-icon slot="icon" name="phone-o" class="menu-icon" color="#07c160" />
+      </van-cell>
+      <van-cell title="一键导航" is-link bindtap="goToNavigation">
+        <van-icon slot="icon" name="location-o" class="menu-icon" color="#ff976a" />
+      </van-cell>
+    </van-cell-group>
+  </view>
+
+  <!-- 底部占位 -->
+  <view style="height: 40rpx;"></view>
+</view>

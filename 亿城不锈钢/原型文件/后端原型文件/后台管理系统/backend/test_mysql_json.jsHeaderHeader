@@ -1,0 +1,48 @@
+const mysql = require('mysql2/promise');
+
+async function test() {
+  const conn = await mysql.createConnection({
+    host: 'localhost',
+    user: 'root',
+    password: '050328',
+    database: 'yicheng_stainless_steel'
+  });
+  
+  const testImages = ['/images/uploads/test1.png', '/images/uploads/test2.png'];
+  const jsonImages = JSON.stringify(testImages);
+  
+  console.log('正在插入测试产品, images:', jsonImages);
+  
+  const [result] = await conn.execute(
+    'INSERT INTO product_info (name, category_id, images) VALUES (?, ?, ?)',
+    ['TEST_JSON_PRODUCT', 9, jsonImages]
+  );
+  
+  const insertId = result.insertId;
+  console.log('插入成功, ID:', insertId);
+  
+  const [rows] = await conn.execute('SELECT * FROM product_info WHERE id = ?', [insertId]);
+  const product = rows[0];
+  
+  console.log('读取回来的 images 类型:', typeof product.images);
+  console.log('读取回来的 images 内容:', product.images);
+  
+  if (typeof product.images === 'string') {
+    try {
+      const parsed = JSON.parse(product.images);
+      console.log('解析成功:', parsed);
+    } catch (e) {
+      console.error('解析失败:', e.message);
+    }
+  } else {
+    console.log('已经是对象/数组, 内容:', product.images);
+  }
+  
+  // 清理测试数据
+  await conn.execute('DELETE FROM product_info WHERE id = ?', [insertId]);
+  console.log('已清理测试数据');
+  
+  await conn.end();
+}
+
+test().catch(console.error);

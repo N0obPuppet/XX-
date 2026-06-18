@@ -1,0 +1,18 @@
+{
+  "name": "buxiugang",
+  "version": "1.0.0",
+  "description": "亿城不锈钢特种材料有限公司小程序",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "微信小程序",
+    "不锈钢"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@vant/weapp": "^1.11.6"
+  }
+}

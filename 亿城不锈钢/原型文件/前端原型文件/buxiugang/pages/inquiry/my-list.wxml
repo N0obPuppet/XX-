@@ -1,0 +1,48 @@
+<view class="container">
+  <!-- 状态标签 -->
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange" sticky>
+    <van-tab title="全部" name=""></van-tab>
+    <van-tab title="待报价" name="待报价"></van-tab>
+    <van-tab title="已报价" name="已报价"></van-tab>
+    <van-tab title="已关闭" name="已关闭"></van-tab>
+  </van-tabs>
+
+  <!-- 询价单列表 -->
+  <view class="inquiry-list">
+    <view class="inquiry-card" wx:for="{{inquiryList}}" wx:key="id">
+      <view class="inquiry-header">
+        <text class="inquiry-no">{{item.id}}</text>
+        <van-tag type="{{getStatusType(item.status)}}">{{item.status}}</van-tag>
+      </view>
+      <view class="inquiry-content">
+        <view class="info-row">
+          <text class="label">产品：</text>
+          <text class="value">{{item.material}} {{item.specification}}</text>
+        </view>
+        <view class="info-row">
+          <text class="label">数量：</text>
+          <text class="value">{{item.quantity}} 吨</text>
+        </view>
+        <view class="info-row">
+          <text class="label">时间：</text>
+          <text class="value">{{item.createTime}}</text>
+        </view>
+      </view>
+      <view class="inquiry-footer" wx:if="{{item.status === '已报价'}}">
+        <text class="quote-price">报价：¥{{item.quotePrice}}/吨</text>
+        <van-button size="small" type="primary" bindtap="onPay" data-id="{{item.id}}">支付</van-button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载更多 -->
+  <view class="load-more" wx:if="{{loading}}">
+    <van-loading size="24px">加载中...</van-loading>
+  </view>
+  <view class="load-more" wx:if="{{!hasMore && inquiryList.length > 0}}">
+    没有更多了
+  </view>
+
+  <!-- 空状态 -->
+  <van-empty wx:if="{{!loading && inquiryList.length === 0}}" description="暂无询价记录" />
+</view>

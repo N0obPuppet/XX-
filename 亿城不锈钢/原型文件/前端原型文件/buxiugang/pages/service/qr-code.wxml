@@ -1,0 +1,62 @@
+<view class="container">
+  <!-- 客服信息卡片 -->
+  <view class="service-card">
+    <view class="service-header">
+      <van-icon name="service" size="60rpx" color="#1989fa" />
+      <text class="service-title">{{serviceName}}</text>
+    </view>
+    <view class="service-time">
+      <van-icon name="clock" size="28rpx" color="#999" />
+      <text>服务时间：{{serviceTime}}</text>
+    </view>
+  </view>
+
+  <!-- 二维码区域 -->
+  <view class="qr-section">
+    <view class="qr-title">扫码添加客服微信</view>
+    <view class="qr-subtitle">一对一专属服务，快速响应</view>
+    
+    <view class="qr-container" bindtap="previewQRCode">
+      <image class="qr-image" src="{{qrCodeUrl}}" mode="aspectFit" show-menu-by-longpress />
+      <view class="qr-tip">长按识别二维码</view>
+    </view>
+    
+    <view class="refresh-btn" bindtap="refreshQRCode">
+      <van-icon name="replay" size="32rpx" color="#1989fa" />
+      <text>刷新二维码</text>
+    </view>
+  </view>
+
+  <!-- 其他联系方式 -->
+  <view class="contact-section">
+    <view class="section-title">其他联系方式</view>
+    
+    <view class="contact-item" bindtap="makePhoneCall">
+      <view class="contact-icon">
+        <van-icon name="phone" size="40rpx" color="#fff" />
+      </view>
+      <view class="contact-info">
+        <text class="contact-label">客服电话</text>
+        <text class="contact-value">0510-XXXXXXXX</text>
+      </view>
+      <van-icon name="arrow" size="32rpx" color="#ccc" />
+    </view>
+    
+    <view class="contact-item" bindtap="copyWechat">
+      <view class="contact-icon wechat">
+        <van-icon name="chat" size="40rpx" color="#fff" />
+      </view>
+      <view class="contact-info">
+        <text class="contact-label">客服微信号</text>
+        <text class="contact-value">buxiugang_kefu</text>
+      </view>
+      <view class="copy-btn">复制</view>
+    </view>
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-tip">
+    <van-icon name="info" size="28rpx" color="#999" />
+    <text>如有紧急问题，建议直接拨打客服电话</text>
+  </view>
+</view>

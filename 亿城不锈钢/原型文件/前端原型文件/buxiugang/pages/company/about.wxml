@@ -1,0 +1,56 @@
+<view class="container">
+  <!-- 公司简介 -->
+  <view class="card">
+    <view class="section-title">公司简介</view>
+    <view class="about-content">
+      <image class="about-image" src="/images/特种不锈钢材料供应 (5).png" mode="aspectFill" />
+      <text class="about-text">亿诚不锈钢特种材料有限公司成立于2005年，是一家专业从事特种不锈钢、高温合金材料批发与加工的企业。公司位于江苏省无锡市，地理位置优越，交通便利。
+
+公司主营304、316L、321、310S、2205、2507等材质的不锈钢板材、卷材、管材、棒材、型材，以及GH系列高温合金材料。我们拥有先进的加工设备和专业的技术团队，可提供切割、折弯、焊接、抛光、拉丝等加工服务。
+
+多年来，公司始终坚持"质量第一、客户至上"的经营理念，与众多知名企业建立了长期稳定的合作关系。我们将继续以优质的产品和服务，为客户创造更大价值。</text>
+    </view>
+  </view>
+
+  <!-- 企业实力 -->
+  <view class="card">
+    <view class="section-title">企业实力</view>
+    <view class="strength-list">
+      <view class="strength-item">
+        <text class="strength-number">5000+</text>
+        <text class="strength-label">平方米仓储</text>
+      </view>
+      <view class="strength-item">
+        <text class="strength-number">1000+</text>
+        <text class="strength-label">吨常备库存</text>
+      </view>
+      <view class="strength-item">
+        <text class="strength-number">50+</text>
+        <text class="strength-label">台加工设备</text>
+      </view>
+      <view class="strength-item">
+        <text class="strength-number">2000+</text>
+        <text class="strength-label">家合作客户</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 资质荣誉 -->
+  <view class="card">
+    <view class="section-title">资质荣誉</view>
+    <view class="honor-list">
+      <view class="honor-item" wx:for="{{honors}}" wx:key="name">
+        <van-icon name="certificate" size="48rpx" color="#1989fa" />
+        <text class="honor-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 合作客户 -->
+  <view class="card">
+    <view class="section-title">合作客户</view>
+    <view class="partner-list">
+      <text class="partner-name" wx:for="{{partners}}" wx:key="*this">{{item}}</text>
+    </view>
+  </view>
+</view>

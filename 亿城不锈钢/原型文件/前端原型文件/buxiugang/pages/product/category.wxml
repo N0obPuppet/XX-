@@ -1,0 +1,21 @@
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <van-search
+      value="{{ searchValue }}"
+      placeholder="搜索产品名称、材质、规格"
+      bind:search="onSearch"
+      bind:change="onSearchChange"
+    />
+  </view>
+
+  <!-- 分类选择 -->
+  <van-tree-select
+    items="{{ categories }}"
+    main-active-index="{{ mainActiveIndex }}"
+    active-id="{{ activeId }}"
+    bind:click-nav="onClickNav"
+    bind:click-item="onClickItem"
+    height="calc(100vh - 120rpx)"
+  />
+</view>

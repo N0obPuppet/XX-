@@ -1,0 +1,29 @@
+const formatImageUrlRelative = (url) => {
+  if (!url || typeof url !== 'string') return 'EMPTY'
+  if (url.startsWith('blob:')) return 'BLOB'
+  if (url.startsWith('http') || url.startsWith('https')) {
+    try {
+      const urlObj = new URL(url)
+      return urlObj.pathname
+    } catch (e) {
+      const index = url.indexOf('/', 8)
+      return index !== -1 ? url.substring(index) : url
+    }
+  }
+  return url.startsWith('/') ? url : `/${url}`
+}
+
+const testUrls = [
+  'http://localhost:3000/images/uploads/test.png',
+  'https://example.com/path/to/img.jpg',
+  '/images/uploads/already_relative.png',
+  'images/uploads/no_slash.png',
+  'blob:http://localhost:5173/uuid',
+  '',
+  null,
+  undefined
+]
+
+testUrls.forEach(url => {
+  console.log(`Input: [${url}] -> Output: [${formatImageUrlRelative(url)}]`)
+})

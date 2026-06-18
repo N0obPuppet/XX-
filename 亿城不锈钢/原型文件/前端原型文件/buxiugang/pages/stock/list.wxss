@@ -1,0 +1,157 @@
+.container {
+  padding: 0;
+  background: linear-gradient(180deg, #f0f2f5 0%, #f7f8fa 100%);
+  min-height: 100vh;
+}
+
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+}
+
+.stock-list {
+  padding: 24rpx;
+}
+
+.stock-card {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: hidden;
+}
+
+.stock-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8rpx;
+  background: linear-gradient(180deg, #1989fa 0%, #096dd9 100%);
+  border-top-left-radius: 20rpx;
+  border-bottom-left-radius: 20rpx;
+}
+
+.stock-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+}
+
+.stock-material {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #323233;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.stock-material::before {
+  content: '';
+  width: 8rpx;
+  height: 32rpx;
+  background: linear-gradient(180deg, #1989fa 0%, #096dd9 100%);
+  border-radius: 4rpx;
+}
+
+.stock-spec {
+  font-size: 30rpx;
+  color: #646566;
+  margin-bottom: 20rpx;
+  padding-left: 16rpx;
+  font-weight: 500;
+}
+
+.stock-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+  margin-bottom: 24rpx;
+  padding: 20rpx;
+  background: linear-gradient(135deg, #f7f8fa 0%, #f0f2f5 100%);
+  border-radius: 16rpx;
+  margin-left: 16rpx;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 160rpx;
+}
+
+.label {
+  font-size: 26rpx;
+  color: #969799;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #323233;
+  font-weight: 500;
+}
+
+.price {
+  color: #ee0a24;
+  font-weight: bold;
+  font-size: 32rpx;
+}
+
+.stock-actions {
+  display: flex;
+  gap: 20rpx;
+  justify-content: flex-end;
+  padding-left: 16rpx;
+}
+
+.stock-actions van-button {
+  --button-default-height: 64rpx;
+  --button-default-font-size: 28rpx;
+  --button-border-radius: 32rpx;
+}
+
+.btn-add {
+  width: 240rpx !important;
+}
+
+.btn-inquiry {
+  width: 200rpx !important;
+}
+
+.stock-actions van-button[type="primary"] {
+  --button-primary-background-color: linear-gradient(135deg, #1989fa 0%, #096dd9 100%);
+  --button-primary-border-color: transparent;
+}
+
+.stock-actions van-button[type="danger"] {
+  --button-danger-background-color: linear-gradient(135deg, #ee0a24 0%, #c20c22 100%);
+  --button-danger-border-color: transparent;
+}
+
+.load-more {
+  text-align: center;
+  padding: 40rpx;
+  color: #969799;
+  font-size: 26rpx;
+}
+
+/* 空状态美化 */
+van-empty {
+  --empty-description-color: #969799;
+  --empty-description-font-size: 28rpx;
+  padding-top: 200rpx;
+}
+
+van-empty .van-empty__image {
+  width: 240rpx;
+  height: 240rpx;
+}
